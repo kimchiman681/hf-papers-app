@@ -290,8 +290,9 @@ async function readSSE(response, onChunk) {
       if (data === '[DONE]') return;
       try {
         const obj = JSON.parse(data);
+        if (obj.error) throw new Error(obj.error);
         if (obj.text) onChunk(obj.text);
-      } catch {}
+      } catch (e) { throw e; }
     }
   }
 }
